@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanatan AI - Spiritual Guidance Portal</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Modern ambient scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #1a1a1a; border-radius: 10px; border: 1px solid #2d2d2d; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#080808] text-gray-200 font-sans min-h-screen flex flex-col justify-between selection:bg-[#D4AF37]/30 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-[#161616] bg-[#0c0c0c]/90 backdrop-blur px-6 py-4 flex justify-between items-center sticky top-0 z-40">
+        <div class="flex items-center gap-3">
+            <span class="text-xl font-bold tracking-widest bg-gradient-to-r from-[#D4AF37] via-[#F3A83B] to-[#F0C420] bg-clip-text text-transparent">
+                SANATAN AI
+            </span>
+            <span id="db-badge" class="text-[10px] uppercase font-bold tracking-wider bg-[#1c1c1c] text-gray-400 border border-[#2d2d2d] px-2.5 py-0.5 rounded-full transition-all duration-300">
+                Demo Database
+            </span>
+        </div>
+        <div class="flex items-center gap-3">
+            <!-- Support / Monetization Test Button -->
+            <button onclick="triggerPaywall(true)" class="border border-[#D4AF37]/30 hover:border-[#D4AF37] text-[#D4AF37] text-xs font-semibold px-4 py-2 rounded-full transition-all duration-300 cursor-pointer hover:shadow-[0_0_15px_rgba(212,175,55,0.15)]">
+                Support (Dana)
+            </button>
+            <!-- Developer Control Panel Gear -->
+            <button onclick="toggleDevPanel()" class="bg-[#121212] border border-[#1f1f1f] hover:border-gray-500 text-gray-400 hover:text-white p-2 rounded-xl transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 010 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 flex flex-col justify-between gap-6 overflow-hidden relative">
+        
+        <!-- Chat Area -->
+        <div id="chat-window" class="flex-1 overflow-y-auto space-y-4 pr-1 max-h-[calc(100vh-230px)] flex flex-col">
+            <!-- Welcoming bubble -->
+            <div class="bg-[#0e0e0e] border border-[#161616] rounded-2xl p-5 max-w-[85%] self-start rounded-tl-none shadow-xl">
+                <p class="text-sm leading-relaxed text-gray-300">
+                    Hari Om. I am Sanatan AI, a spiritual guide dedicated to making the timeless philosophies of Hinduism accessible. Ask your real-world questions on work, mind, or relationship anxieties, and I will search the scriptures to deliver structured, direct guidance.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-2 animate-fade-in">
+                    <button onclick="quickPrompt('I feel burnt out at work and unmotivated. What does Krishna say in the Gita?')" class="text-xs bg-[#121212] border border-[#222] hover:border-[#D4AF37]/50 text-gray-400 hover:text-white px-3 py-2 rounded-xl transition duration-300 cursor-pointer">
+                        "I feel burnt out at work"
+                    </button>
+                    <button onclick="quickPrompt('How do I handle grief and loss according to Sanatan scriptures?')" class="text-xs bg-[#121212] border border-[#222] hover:border-[#D4AF37]/50 text-gray-400 hover:text-white px-3 py-2 rounded-xl transition duration-300 cursor-pointer">
+                        "Dealing with grief & loss"
+                    </button>
+                    <button onclick="quickPrompt('How can I master meditation to focus my hyperactive mind?')" class="text-xs bg-[#121212] border border-[#222] hover:border-[#D4AF37]/50 text-gray-400 hover:text-white px-3 py-2 rounded-xl transition duration-300 cursor-pointer">
+                        "Mastering focus & meditation"
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Section -->
+        <div class="w-full">
+            <form id="chat-form" onsubmit="handleUserSubmit(event)" class="relative flex items-center bg-[#0e0e0e] border border-[#161616] focus-within:border-[#D4AF37]/40 rounded-2xl p-2 transition-all duration-300 shadow-2xl">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    placeholder="Seek absolute clarity..." 
+                    autocomplete="off"
+                    class="w-full bg-transparent text-sm text-white pl-4 pr-12 py-3.5 focus:outline-none placeholder-gray-600"
+                >
+                <button type="submit" class="absolute right-3 bg-gradient-to-r from-[#D4AF37] to-[#F3A83B] text-black font-bold p-2.5 rounded-xl hover:opacity-95 transition transform active:scale-95 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75" />
+                    </svg>
+                </button>
+            </form>
+            <div class="flex justify-between items-center mt-2.5 px-1">
+                <span class="text-[10px] text-gray-600 tracking-wider">
+                    Powered by Supabase pgvector & Gemini 2.5 Flash
+                </span>
+                <span id="ref-counter" class="text-[10px] text-gray-500 font-medium bg-[#121212] px-2 py-0.5 rounded-md border border-[#1b1b1b]">
+                    Reflections Remaining: 3/3
+                </span>
+            </div>
+        </div>
+
+        <!-- Settings and Developer Panel -->
+        <div id="dev-panel" class="hidden absolute top-0 right-0 w-80 bg-[#0d0d0d] border border-[#1a1a1a] rounded-2xl shadow-2xl p-5 z-50 animate-fade-in text-xs max-h-[90%] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-[#1b1b1b] pb-3 mb-4">
+                <span class="font-bold text-[#D4AF37] tracking-wider uppercase text-[10px]">Developer Control Panel</span>
+                <button onclick="toggleDevPanel()" class="text-gray-500 hover:text-white cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Configuration Fields -->
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase font-semibold mb-1">Database Engine:</label>
+                    <select id="engine-select" onchange="changeEngine()" class="w-full bg-[#141414] border border-[#222] text-white px-3 py-2 rounded-lg focus:outline-none focus:border-[#D4AF37]/50">
+                        <option value="demo">Demo Mode (Built-In Gita Scriptures)</option>
+                        <option value="live">Live (Supabase RAG + Gemini)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase font-semibold mb-1">Gemini API Key</label>
+                    <input type="password" id="key-gemini" placeholder="AI Studio Key..." class="w-full bg-[#141414] border border-[#222] text-white px-3 py-2 rounded-lg focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase font-semibold mb-1">Supabase Reference URL</label>
+                    <input type="text" id="url-supabase" placeholder="https://yourproject.supabase.co" class="w-full bg-[#141414] border border-[#222] text-white px-3 py-2 rounded-lg focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase font-semibold mb-1">Supabase Anon Key</label>
+                    <input type="password" id="key-supabase" placeholder="eyJhbGciOi..." class="w-full bg-[#141414] border border-[#222] text-white px-3 py-2 rounded-lg focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] text-gray-500 uppercase font-semibold mb-1">Your UPI ID (For Monetization testing)</label>
+                    <input type="text" id="upi-id" placeholder="yourname@upi" class="w-full bg-[#141414] border border-[#222] text-white px-3 py-2 rounded-lg focus:outline-none">
+                </div>
+
+                <!-- Paywall Control Toggle -->
+                <div class="border-t border-[#1b1b1b] pt-3 mt-2">
+                    <label class="flex items-center gap-2 cursor-pointer py-1">
+                        <input type="checkbox" id="enable-paywall-toggle" checked onchange="togglePaywallSetting()" class="accent-[#D4AF37] w-4 h-4">
+                        <span class="text-gray-300 select-none font-semibold text-[11px]">Enable Monetization Gate</span>
+                    </label>
+                    <button onclick="resetDailyUsage()" class="w-full mt-2 bg-[#161616] hover:bg-[#222] border border-[#2d2d2d] hover:border-gray-500 text-gray-300 py-1.5 rounded-lg transition font-medium cursor-pointer">
+                        Reset Daily Usage Count (0/3)
+                    </button>
+                </div>
+
+                <button onclick="saveCredentials()" class="w-full bg-[#D4AF37] text-black font-bold py-2.5 rounded-lg hover:opacity-90 transition active:scale-95 cursor-pointer">
+                    Save Credentials
+                </button>
+
+                <!-- Seeder Progress Area -->
+                <div class="border-t border-[#1b1b1b] pt-4 mt-2">
+                    <span class="block text-[10px] text-gray-500 uppercase font-bold mb-1">Supabase Database Seeder</span>
+                    <p class="text-[10px] text-gray-500 leading-relaxed mb-2">Generates exact 768-dimension embeddings via Gemini and uploads them cleanly to your scriptures table.</p>
+                    
+                    <div id="seed-progress-container" class="hidden mb-2">
+                        <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                            <span id="seed-status">Uploading...</span>
+                            <span id="seed-percent">0%</span>
+                        </div>
+                        <div class="w-full bg-[#161616] rounded-full h-1.5 overflow-hidden">
+                            <div id="seed-bar" class="bg-[#D4AF37] h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <button onclick="seedDatabase()" class="w-full bg-transparent hover:bg-[#D4AF37] text-[#D4AF37] hover:text-black border border-[#D4AF37] font-semibold py-2 rounded-lg transition active:scale-95 cursor-pointer">
+                        Seed Live Supabase Database
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Paywall Popup Modal -->
+    <div id="paywall-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+        <div class="bg-[#0c0c0c] border border-[#1b1b1b] rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl animate-fade-in">
+            <div class="w-16 h-16 bg-[#D4AF37]/10 text-[#D4AF37] rounded-full flex items-center justify-center mx-auto mb-4 border border-[#D4AF37]/20">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white tracking-wide">Daily Reflections Exceeded</h3>
+            <p class="text-xs text-gray-400 mt-2 leading-relaxed">
+                You have received your 3 daily free spiritual reflections. Scan this UPI QR code to unlock unlimited access for the next 24 hours for just ₹19 to help support the API servers.
+            </p>
+
+            <!-- QR code image generator -->
+            <div class="my-5 bg-white p-3.5 rounded-xl inline-block shadow-inner relative group">
+                <img id="upi-qrcode" src="" alt="UPI Payment QR Code" class="w-40 h-40 object-contain mx-auto">
+                <p id="qr-status" class="text-[9px] text-gray-500 font-bold uppercase mt-1 tracking-wider font-sans">UPI SCAN & PAY</p>
+            </div>
+
+            <div class="bg-[#121212] border border-[#1a1a1a] p-2.5 rounded-xl text-[11px] text-gray-400 mb-4 flex justify-between">
+                <span>Amount: <b class="text-white">₹19.00</b></span>
+                <span>Type: <b class="text-white">Direct UPI</b></span>
+            </div>
+
+            <!-- Actions -->
+            <div class="space-y-2">
+                <button onclick="simulatePaymentSuccess()" class="w-full bg-[#1b1b1b] hover:bg-[#252525] border border-[#2d2d2d] text-[#D4AF37] font-semibold py-2.5 rounded-xl text-xs transition duration-300 cursor-pointer flex items-center justify-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Simulate Payment Success (Dev Test)
+                </button>
+                <button onclick="triggerPaywall(false)" class="w-full text-gray-500 hover:text-white font-medium text-xs py-2 transition cursor-pointer">
+                    Close & Keep Reading
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pre-defined Scriptures Database -->
+    <script>
+        const SEED_DATA = [
+            {
+                verse_id: "BG_CH2_V47",
+                chapter: 2,
+                verse_number: 47,
+                sanskrit: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥",
+                english_translation: "You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Never consider yourself the cause of the results of your activities, and never be attached to not doing your duty."
+            },
+            {
+                verse_id: "BG_CH2_V14",
+                chapter: 2,
+                verse_number: 14,
+                sanskrit: "मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत॥",
+                english_translation: "O son of Kunti, the contact between the senses and their objects, which give rise to feelings of heat and cold, pleasure and pain, are transitory and fleeting. One must learn to tolerate them without being disturbed."
+            },
+            {
+                verse_id: "BG_CH6_V5",
+                chapter: 6,
+                verse_number: 5,
+                sanskrit: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥",
+                english_translation: "Let a man lift himself by his own mind, and let him not degrade himself. For the mind is the friend of the self, and the mind is the enemy of the self."
+            },
+            {
+                verse_id: "BG_CH6_V6",
+                chapter: 6,
+                verse_number: 6,
+                sanskrit: "बन्धुरात्मात्मनस्तस्य येनात्मैवात्मना जितः।\nअनात्मनस्तु शत्रुत्वे वर्तेतात्मैव शत्रुवत्॥",
+                english_translation: "For those who have conquered the mind, the mind is their best friend. But for those who have failed to do so, their mind remains their greatest enemy."
+            },
+            {
+                verse_id: "BG_CH12_V15",
+                chapter: 12,
+                verse_number: 15,
+                sanskrit: "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः।\nहर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः॥",
+                english_translation: "He by whom the world is not agitated and who cannot be agitated by the world, who is completely free from joy, anger, fear, and anxiety—is extremely dear to Me."
+            },
+            {
+                verse_id: "BG_CH18_V66",
+                chapter: 18,
+                verse_number: 66,
+                sanskrit: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥",
+                english_translation: "Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reactions. Do not fear."
+            },
+            {
+                verse_id: "BG_CH2_V62",
+                chapter: 2,
+                verse_number: 62,
+                sanskrit: "ध्यायतो विषयान्पुंसः सङ्गस्तेषूपजायते।\nसङ्गात्सञ्जायते कामः कामात्क्रोधोऽभिजायते॥",
+                english_translation: "While contemplating the objects of the senses, a person develops attachment for them, and from such attachment lust develops, and from lust anger arises."
+            }
+        ];
+    </script>
+
+    <!-- CORE CHATBOT ENGINE & DATABASE PIPELINE SCRIPT -->
+    <script>
+        const chatWindow = document.getElementById('chat-window');
+        const userInput = document.getElementById('user-input');
+        const dbBadge = document.getElementById('db-badge');
+        const refCounter = document.getElementById('ref-counter');
+
+        // Dynamic State configurations
+        let dbEngine = "demo";
+        let geminiApiKey = "";
+        let supabaseUrl = "";
+        let supabaseKey = "";
+        let upiId = "9886202640@ybl";
+        let isPaywallEnabled = true;
+
+        // Restore configurations securely from LocalStorage
+        window.onload = function() {
+            if (localStorage.getItem('gemini_api_key')) {
+                geminiApiKey = localStorage.getItem('gemini_api_key');
+                document.getElementById('key-gemini').value = geminiApiKey;
+            }
+            if (localStorage.getItem('supabase_url')) {
+                supabaseUrl = localStorage.getItem('supabase_url');
+                document.getElementById('url-supabase').value = supabaseUrl;
+            }
+            if (localStorage.getItem('supabase_key')) {
+                supabaseKey = localStorage.getItem('supabase_key');
+                document.getElementById('key-supabase').value = supabaseKey;
+            }
+            if (localStorage.getItem('upi_id')) {
+                upiId = localStorage.getItem('upi_id');
+                document.getElementById('upi-id').value = upiId;
+            }
+            if (localStorage.getItem('db_engine')) {
+                dbEngine = localStorage.getItem('db_engine');
+                document.getElementById('engine-select').value = dbEngine;
+                updateBadge();
+            }
+            if (localStorage.getItem('paywall_enabled') !== null) {
+                isPaywallEnabled = localStorage.getItem('paywall_enabled') === 'true';
+                document.getElementById('enable-paywall-toggle').checked = isPaywallEnabled;
+            }
+
+            updateUsageCounter();
+        };
+
+        function updateBadge() {
+            if (dbEngine === 'live') {
+                dbBadge.innerText = "Live Database";
+                dbBadge.className = "text-[10px] uppercase font-bold tracking-wider bg-red-950/40 text-red-400 border border-red-900 px-2.5 py-0.5 rounded-full shadow-[0_0_10px_rgba(239,68,68,0.1)]";
+            } else {
+                dbBadge.innerText = "Demo Database";
+                dbBadge.className = "text-[10px] uppercase font-bold tracking-wider bg-[#1c1c1c] text-gray-400 border border-[#2d2d2d] px-2.5 py-0.5 rounded-full";
+            }
+        }
+
+        function toggleDevPanel() {
+            const panel = document.getElementById('dev-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function togglePaywallSetting() {
+            isPaywallEnabled = document.getElementById('enable-paywall-toggle').checked;
+            localStorage.setItem('paywall_enabled', isPaywallEnabled);
+        }
+
+        function changeEngine() {
+            dbEngine = document.getElementById('engine-select').value;
+            localStorage.setItem('db_engine', dbEngine);
+            updateBadge();
+        }
+
+        function saveCredentials() {
+            geminiApiKey = document.getElementById('key-gemini').value.trim();
+            supabaseUrl = document.getElementById('url-supabase').value.trim();
+            supabaseKey = document.getElementById('key-supabase').value.trim();
+            upiId = document.getElementById('upi-id').value.trim() || "9886202640@ybl";
+
+            localStorage.setItem('gemini_api_key', geminiApiKey);
+            localStorage.setItem('supabase_url', supabaseUrl);
+            localStorage.setItem('supabase_key', supabaseKey);
+            localStorage.setItem('upi_id', upiId);
+
+            toggleDevPanel();
+            appendNotification("Credentials successfully saved to storage.");
+        }
+
+        // Daily usage metrics tracker
+        function getDailyCount() {
+            const today = new Date().toDateString();
+            const storedDate = localStorage.getItem('usage_date');
+            if (storedDate !== today) {
+                localStorage.setItem('usage_date', today);
+                localStorage.setItem('usage_count', '0');
+                return 0;
+            }
+            return parseInt(localStorage.getItem('usage_count') || '0');
+        }
+
+        function incrementDailyCount() {
+            const count = getDailyCount() + 1;
+            localStorage.setItem('usage_count', count.toString());
+            updateUsageCounter();
+            return count;
+        }
+
+        function resetDailyUsage() {
+            localStorage.setItem('usage_count', '0');
+            updateUsageCounter();
+            appendNotification("Usage metrics reset back to 0.");
+        }
+
+        function updateUsageCounter() {
+            const count = getDailyCount();
+            refCounter.innerText = `Reflections Remaining: ${Math.max(0, 3 - count)}/3`;
+        }
+
+        function simulatePaymentSuccess() {
+            localStorage.setItem('usage_count', '0');
+            updateUsageCounter();
+            triggerPaywall(false);
+            appendNotification("Payment verified! Usage limit reset successfully.");
+        }
+
+        function triggerPaywall(show) {
+            const modal = document.getElementById('paywall-modal');
+            if (show) {
+                const upiUrl = `upi://pay?pa=${upiId}&pn=Sanatan%20AI&am=19.00&cu=INR&tn=Daily%20Reflection%20Pass`;
+                const qrImageApi = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(upiUrl)}`;
+                document.getElementById('upi-qrcode').src = qrImageApi;
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Main User Chat Submit Action
+        async function handleUserSubmit(event) {
+            event.preventDefault();
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Check monetization limit BEFORE processing query
+            if (isPaywallEnabled && getDailyCount() >= 3) {
+                triggerPaywall(true);
+                return;
+            }
+
+            appendMessage(text, 'user');
+            userInput.value = '';
+
+            const loadingId = appendMessage("Meditating on query & constructing counsel...", 'ai', true);
+
+            try {
+                if (dbEngine === 'live') {
+                    await executeLiveRAG(text, loadingId);
+                } else {
+                    await executeDemoMode(text, loadingId);
+                }
+
+                if (isPaywallEnabled) {
+                    incrementDailyCount();
+                }
+            } catch (err) {
+                updateMessageContent(loadingId, `<span class="text-red-400 font-bold">❌ Error processing reflection: ${err.message}. Please verify your credentials inside the Settings panel!</span>`);
+            }
+        }
+
+        // Engine A: Demo Offline Simulation
+        async function executeDemoMode(query, loadingId) {
+            return new Promise((resolve) => {
+                setTimeout(async () => {
+                    let bestMatch = SEED_DATA[0];
+                    const lowercaseQuery = query.toLowerCase();
+
+                    if (lowercaseQuery.includes('focus') || lowercaseQuery.includes('mind') || lowercaseQuery.includes('meditation')) {
+                        bestMatch = SEED_DATA[2];
+                    } else if (lowercaseQuery.includes('grief') || lowercaseQuery.includes('loss') || lowercaseQuery.includes('death')) {
+                        bestMatch = SEED_DATA[1];
+                    } else if (lowercaseQuery.includes('anxiety') || lowercaseQuery.includes('worry') || lowercaseQuery.includes('agitate')) {
+                        bestMatch = SEED_DATA[4];
+                    } else if (lowercaseQuery.includes('desire') || lowercaseQuery.includes('anger')) {
+                        bestMatch = SEED_DATA[6];
+                    }
+
+                    if (geminiApiKey) {
+                        try {
+                            const responseText = await callGeminiTextModel(query, [bestMatch]);
+                            renderAIResponse(responseText, [bestMatch], loadingId);
+                        } catch (err) {
+                            renderAIResponse(`Focus on performing your work without anxious attachments to outputs, for you are only the custodian of your actions, not the director of its rewards. (Offline Fallback)`, [bestMatch], loadingId);
+                        }
+                    } else {
+                        let fallbackText = `Focus exclusively on executing your daily actions with high dedication. Avoid worrying about what is out of your hands—like immediate rewards or validation. The peace you seek lies in the quality of your devotion to your duty right now.`;
+                        renderAIResponse(fallbackText, [bestMatch], loadingId);
+                    }
+                    resolve();
+                }, 1000);
+            });
+        }
+
+        // Engine B: Live Supabase RAG Pipeline
+        async function executeLiveRAG(query, loadingId) {
+            if (!geminiApiKey || !supabaseUrl || !supabaseKey) {
+                throw new Error("Missing credentials. Please check developer settings Panel.");
+            }
+
+            // A: Query embedding calculation with forced 768 length parameter
+            const embeddingVector = await getEmbedding(query);
+
+            // B: Vector similarity match in Supabase database
+            const matchedVerses = await matchScriptures(embeddingVector);
+
+            if (!matchedVerses || matchedVerses.length === 0) {
+                throw new Error("No scriptures matched your query context in the database. Please make sure the database is seeded.");
+            }
+
+            // C: Construct prompt and call Gemini 2.5 Flash model
+            const finalCounsel = await callGeminiTextModel(query, matchedVerses);
+
+            // D: Render response
+            renderAIResponse(finalCounsel, matchedVerses, loadingId);
+        }
+
+        // Fetch embeddings from Google API configuring correct 768 dimensions payload format
+        async function getEmbedding(text) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent?key=${geminiApiKey}`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: "models/gemini-embedding-001",
+                    content: {
+                        parts: [{ text: text }]
+                    },
+                    outputDimensionality: 768 // Forces Google to scale output vectors perfectly matching 768 Supabase constraints
+                })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(`Google Embeddings failed: ${errData.error?.message || response.statusText}`);
+            }
+
+            const data = await response.json();
+            return data.embedding.values;
+        }
+
+        // Query Supabase database using high-precision RPC match_scriptures
+        async function matchScriptures(embedding) {
+            const cleanUrl = supabaseUrl.replace(/\/$/, "");
+            const endpoint = `${cleanUrl}/rest/v1/rpc/match_scriptures`;
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': supabaseKey,
+                    'Authorization': `Bearer ${supabaseKey}`
+                },
+                body: JSON.stringify({
+                    query_embedding: embedding,
+                    match_threshold: 0.1,
+                    match_count: 2
+                })
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`Supabase returned status ${response.status}: ${errText}`);
+            }
+
+            return await response.json();
+        }
+
+        // Call Gemini 2.5 Flash API to generate final personalized spiritual response
+        async function callGeminiTextModel(userQuery, verses) {
+            // UPDATED: Points directly to the stable production model endpoint to bypass preview deactivation errors
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiApiKey}`;
+            
+            let prompt = `You are "Sanatan AI", an empathetic, highly wise spiritual advisor grounded deeply in Vedic philosophy. Your goal is to guide people through real-world issues (anxiety, focus, duty, burnout, grief) using ONLY authentic Hindu scriptures provided below.\n\n`;
+            prompt += `Instructions:\n`;
+            prompt += `- Speak with supreme, calming authority, using a warm and encouraging tone.\n`;
+            prompt += `- Integrate quotes, Sanskrit phrases, or translations from the verses directly inside your response.\n`;
+            prompt += `- Synthesize a structured, clear action plan under the header "Sanatan Counsel".\n`;
+            prompt += `- Rely only on the context provided. Do not hallucinate external references.\n\n`;
+            
+            prompt += `USER QUESTION: "${userQuery}"\n\n`;
+            prompt += `AUTHENTIC RETRIEVED VERSES:\n`;
+            verses.forEach((v, index) => {
+                prompt += `Verse ${index + 1}: Chapter ${v.chapter}, Verse ${v.verse_number}\n`;
+                prompt += `Sanskrit: "${v.sanskrit}"\n`;
+                prompt += `English Translation: "${v.english_translation || v.english}"\n\n`;
+            });
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [{ text: prompt }]
+                    }]
+                })
+            });
+
+            if (!response.ok) {
+                const errData = await response.json();
+                throw new Error(`Google Generation failed: ${response.status} ${JSON.stringify(errData.error)}`);
+            }
+
+            const data = await response.json();
+            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Unable to receive insights from the spiritual model.";
+        }
+
+        // Database seeding flow
+        async function seedDatabase() {
+            geminiApiKey = document.getElementById('key-gemini').value.trim();
+            supabaseUrl = document.getElementById('url-supabase').value.trim();
+            supabaseKey = document.getElementById('key-supabase').value.trim();
+
+            if (!geminiApiKey || !supabaseUrl || !supabaseKey) {
+                alert("Please save your credentials in the Developer Panel first!");
+                return;
+            }
+
+            const progressContainer = document.getElementById('seed-progress-container');
+            const progressStatus = document.getElementById('seed-status');
+            const progressPercent = document.getElementById('seed-percent');
+            const progressBar = document.getElementById('seed-bar');
+
+            progressContainer.classList.remove('hidden');
+
+            const cleanUrl = supabaseUrl.replace(/\/$/, "");
+
+            // --- AUTO-CLEAR CONFLICTING ROWS STEP ---
+            try {
+                progressStatus.innerText = "Clearing existing verses for a clean seed...";
+                // Uses PostgREST filter 'verse_id=not.is.null' to clear out all existing rows instantly
+                await fetch(`${cleanUrl}/rest/v1/scriptures?verse_id=not.is.null`, {
+                    method: 'DELETE',
+                    headers: {
+                        'apikey': supabaseKey,
+                        'Authorization': `Bearer ${supabaseKey}`
+                    }
+                });
+            } catch (clearError) {
+                console.log("Automatic cleanup skipped or empty:", clearError);
+            }
+            // ----------------------------------------
+
+            for (let i = 0; i < SEED_DATA.length; i++) {
+                const item = SEED_DATA[i];
+                const progressNum = i + 1;
+                const percentage = Math.round((progressNum / SEED_DATA.length) * 100);
+
+                progressStatus.innerText = `Seeding verse ${progressNum}/${SEED_DATA.length}...`;
+                progressPercent.innerText = `${percentage}%`;
+                progressBar.style.width = `${percentage}%`;
+
+                try {
+                    // Calculate embedding using corrected payload structure with 768 dimensions
+                    const textToEmbed = `${item.sanskrit} ${item.english_translation}`;
+                    const embedding = await getEmbedding(textToEmbed);
+
+                    // Post directly to Supabase table
+                    const response = await fetch(`${cleanUrl}/rest/v1/scriptures`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'apikey': supabaseKey,
+                            'Authorization': `Bearer ${supabaseKey}`
+                        },
+                        body: JSON.stringify({
+                            verse_id: item.verse_id,
+                            chapter: item.chapter,
+                            verse_number: item.verse_number,
+                            sanskrit: item.sanskrit,
+                            english_translation: item.english_translation,
+                            embedding: embedding
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.text();
+                        throw new Error(`Supabase upload failed: ${response.status} ${errData}`);
+                    }
+                } catch (error) {
+                    alert(`Error seeding verse ${item.verse_id}: ${error.message}`);
+                    progressContainer.classList.add('hidden');
+                    return;
+                }
+            }
+
+            progressStatus.innerText = "Database successfully Seeded!";
+            setTimeout(() => {
+                progressContainer.classList.add('hidden');
+                appendNotification("Vedic scriptures successfully uploaded to Supabase!");
+            }, 1500);
+        }
+
+        // Helper: Formatting markdown and lines elegantly
+        function parseMarkdown(text) {
+            return text
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<b class="text-white">$1</b>')
+                .replace(/\*(.*?)\*/g, '<em class="text-gray-400">$1</em>');
+        }
+
+        // Render visual templates
+        function appendMessage(text, sender, isLoadingState = false) {
+            const id = 'msg_' + Date.now() + Math.random().toString(36).substr(2, 5);
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+
+            if (sender === 'user') {
+                msgDiv.className = "bg-gradient-to-br from-[#D4AF37]/10 to-[#D4AF37]/20 border border-[#D4AF37]/25 rounded-2xl p-4.5 max-w-[85%] self-end rounded-tr-none text-sm text-gray-200 shadow-md animate-fade-in";
+                msgDiv.innerText = text;
+            } else {
+                msgDiv.className = "bg-[#0e0e0e] border border-[#161616] rounded-2xl p-5 max-w-[85%] self-start rounded-tl-none text-sm text-gray-300 shadow-lg animate-fade-in";
+                if (isLoadingState) {
+                    msgDiv.innerHTML = `
+                        <div class="flex items-center gap-2 text-gray-500">
+                            <svg class="animate-spin h-4 w-4 text-[#D4AF37]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span class="text-xs text-gray-500">${text}</span>
+                        </div>`;
+                } else {
+                    msgDiv.innerHTML = text;
+                }
+            }
+
+            chatWindow.appendChild(msgDiv);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+            return id;
+        }
+
+        function updateMessageContent(id, text) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.innerHTML = text;
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }
+        }
+
+        // Render custom card layout containing matched Sanskrit shlokas and translations
+        function renderAIResponse(responseText, verses, loadingId) {
+            let htmlContent = "";
+
+            verses.forEach(v => {
+                htmlContent += `
+                    <div class="border-l-2 border-[#D4AF37] pl-4 py-1.5 my-3 bg-[#111]/30 rounded-r-lg max-w-full overflow-hidden">
+                        <span class="block text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider mb-1">BG Chapter ${v.chapter}, Verse ${v.verse_number}</span>
+                        <p class="text-xs text-gray-400 italic font-medium leading-relaxed font-serif whitespace-pre-line mb-1">${v.sanskrit}</p>
+                        <p class="text-[11px] text-gray-500 leading-relaxed">"${v.english_translation || v.english}"</p>
+                    </div>`;
+            });
+
+            const parsedCounsel = parseMarkdown(responseText);
+            htmlContent += `<div class="mt-4 leading-relaxed">${parsedCounsel}</div>`;
+
+            updateMessageContent(loadingId, htmlContent);
+        }
+
+        function quickPrompt(promptText) {
+            userInput.value = promptText;
+            document.getElementById('chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        function appendNotification(text) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-24 right-6 bg-[#0c0c0c] border border-[#D4AF37]/30 text-[#D4AF37] px-4 py-2.5 rounded-xl shadow-2xl text-xs font-semibold animate-fade-in z-50 flex items-center gap-2";
+            toast.innerHTML = `
+                <svg class="w-4 h-4 text-[#D4AF37]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>${text}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+    </script>
+</body>
+</html>
